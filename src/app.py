@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import logging
 import os
+from functools import lru_cache
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
-PORT = int(os.getenv("PORT", "8000"))
+PORT = int(os.getenv("PORT", "8080"))
+FEATURE_CACHE_DSN = os.environ["FEATURE_CACHE_DSN"]
 
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(SERVICE_NAME)
@@ -29,21 +31,16 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": SERVICE_NAME}
 
 
-@app.get("/api/v1/items/{item_id}")
-def get_item(item_id: int) -> dict[str, object]:
-    """Fetch an item by ID with basic error handling."""
-    try:
-        item = _ITEMS.get(item_id)
-        if item is None:
-            raise HTTPException(status_code=404, detail="Item not found")
-        logger.info("Fetched item_id=%s", item_id)
-        return item
-    except HTTPException:
-        raise
-    except Exception as exc:
-        logger.exception("Unexpected error fetching item_id=%s", item_id)
-        raise HTTPException(status_code=500, detail="Internal server error") from exc
+@lru_cache(maxsize=2048)
+@app.get("/api/v2/items/{item_id}")
+def get_item_v2(item_id: int) -> dict[str, object]:
+    """Fetch an item by ID with in-memory caching enabled."""
+    item = _ITEMS.get(item_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Item not found")
+    logger.info("Fetched v2 item_id=%s cache=%s", item_id, bool(FEATURE_CACHE_DSN))
+    return item
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=PORT)
+    uvicorn.run(app, host="0.0.0.0", port=8080)
