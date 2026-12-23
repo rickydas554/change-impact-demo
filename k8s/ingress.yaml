@@ -7,7 +7,7 @@ spec:
     - host: demo.example.internal
       http:
         paths:
-          - path: /api/v1
+          - path: /api/v2
             pathType: Prefix
             backend:
               service:

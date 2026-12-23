@@ -9,25 +9,29 @@ resource "aws_vpc" "demo_vpc" {
   }
 }
 
-resource "aws_subnet" "private_app" {
-  vpc_id     = aws_vpc.demo_vpc.id
-  cidr_block = var.private_subnet_cidr
-  tags = {
-    Name = "change-impact-demo-private"
-  }
-}
-
 resource "aws_security_group" "app_sg" {
   name        = "change-impact-demo-sg"
-  description = "Allow internal VPC traffic to application"
+  description = "Allow traffic to application"
   vpc_id      = aws_vpc.demo_vpc.id
 
   ingress {
     from_port   = 8000
     to_port     = 8000
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+resource "aws_iam_policy" "app_broad_policy" {
+  name = "change-impact-demo-policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "*"
+      Resource = "*"
+    }]
+  })
 }
 
 resource "aws_iam_role" "app_role" {
