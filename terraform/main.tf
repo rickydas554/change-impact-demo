@@ -41,3 +41,13 @@ resource "aws_iam_role" "app_role" {
     }]
   })
 }
+
+resource "aws_db_parameter_group" "app_db_params" {
+  name   = "change-impact-demo-pg"
+  family = "postgres15"
+
+  parameter {
+    name  = "max_connections"
+    value = "100"
+  }
+}

@@ -11,9 +11,12 @@ from fastapi import FastAPI, HTTPException
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
 PORT = int(os.getenv("PORT", "8000"))
+DB_POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "25"))
+DB_MAX_OVERFLOW = int(os.getenv("DB_MAX_OVERFLOW", "10"))
 
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(SERVICE_NAME)
+logger.info("Configured database pool size=%s max_overflow=%s", DB_POOL_SIZE, DB_MAX_OVERFLOW)
 
 app = FastAPI(title=SERVICE_NAME, version="1.0.0")
 
