@@ -23,7 +23,7 @@ _ITEMS = {
 }
 
 
-@app.get("/health")
+@app.get("/healthz")
 def health() -> dict[str, str]:
     """Liveness/readiness health endpoint."""
     return {"status": "ok", "service": SERVICE_NAME}
