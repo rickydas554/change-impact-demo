@@ -9,4 +9,4 @@ COPY src/ ./src/
 ENV PORT=8000
 EXPOSE 8000
 
-CMD ["python", "src/app.py"]
+CMD ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "8"]
