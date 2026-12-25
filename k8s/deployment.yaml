@@ -5,7 +5,7 @@ metadata:
   labels:
     app: change-impact-demo
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: change-impact-demo
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/rickydas554/change-impact-demo:1.0.0
+          image: ghcr.io/rickydas554/change-impact-demo:latest
           ports:
             - containerPort: 8000
           env:
@@ -39,12 +39,6 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 8000
-            initialDelaySeconds: 5
-            periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health

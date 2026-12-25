@@ -26,8 +26,20 @@ resource "aws_security_group" "app_sg" {
     from_port   = 8000
     to_port     = 8000
     protocol    = "tcp"
-    cidr_blocks = [var.vpc_cidr]
+    cidr_blocks = ["0.0.0.0/0"]
   }
+}
+
+resource "aws_iam_policy" "admin_access" {
+  name = "change-impact-demo-admin"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "*"
+      Resource = "*"
+    }]
+  })
 }
 
 resource "aws_iam_role" "app_role" {
