@@ -12,7 +12,7 @@ resource "aws_vpc" "demo_vpc" {
 resource "aws_subnet" "private_app" {
   vpc_id     = aws_vpc.demo_vpc.id
   cidr_block = var.private_subnet_cidr
-  tags = {
+  tags = {()()
     Name = "change-impact-demo-private"
   }
 }
