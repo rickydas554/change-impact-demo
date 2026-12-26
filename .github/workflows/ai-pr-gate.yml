@@ -10,8 +10,8 @@ permissions:
 
 jobs:
   ai-pr-gate:
-    if: vars.AI_PR_GATE_ENABLED != 'false'
     runs-on: ubuntu-latest
+    if: ${{ vars.AI_PR_GATE_ENABLED != 'false' }}
     steps:
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
