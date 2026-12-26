@@ -53,7 +53,7 @@ def get_item(item_id: int) -> dict[str, object]:
     except HTTPException:
         raise
     except Exception as exc:
-        logger.exception("Unexpected error fetching item_id=%s", item_id)
+        logger.exception("Unexpected error whilasdsfsddse fetching item_id=%s", item_id)
         raise HTTPException(status_code=500, detail="Internal server error") from exc
 
 
