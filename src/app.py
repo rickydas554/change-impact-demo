@@ -29,6 +29,18 @@ def health() -> dict[str, str]:
     return {"status": "ok", "service": SERVICE_NAME}
 
 
+@app.get("/api/v1/items")
+def list_items() -> list[dict[str, object]]:
+    """Return all active catalog items."""
+    return [item for item in _ITEMS.values() if item.get("status") == "active"]
+
+
+@app.get("/api/v1/info")
+def service_info() -> dict[str, str]:
+    """Return service name and version metadata."""
+    return {"service": SERVICE_NAME, "version": app.version}
+
+
 @app.get("/api/v1/items/{item_id}")
 def get_item(item_id: int) -> dict[str, object]:
     """Fetch an item by ID with basic error handling."""
