@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+from functools import lru_cache
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
@@ -35,7 +36,8 @@ def list_items() -> list[dict[str, object]]:
     return [item for item in _ITEMS.values() if item.get("status") == "active"]
 
 
-@app.get("/api/v1/items/{item_id}")
+@lru_cache(maxsize=4096)
+@app.get("/api/v2/items/{item_id}")
 def get_item(item_id: int) -> dict[str, object]:
     """Fetch an item by ID with basic error handling."""
     try:

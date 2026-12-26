@@ -25,12 +25,12 @@ spec:
             - name: SERVICE_NAME
               valueFrom:
                 configMapKeyRef:
-                  name: change-impact-demo-config
+                  name: change-impact-demo-v2-config
                   key: SERVICE_NAME
             - name: LOG_LEVEL
               valueFrom:
                 configMapKeyRef:
-                  name: change-impact-demo-config
+                  name: change-impact-demo-v2-config
                   key: LOG_LEVEL
           resources:
             requests:
@@ -38,7 +38,7 @@ spec:
               memory: 256Mi
             limits:
               cpu: 500m
-              memory: 512Mi
+              memory: 256Mi
           readinessProbe:
             httpGet:
               path: /health
