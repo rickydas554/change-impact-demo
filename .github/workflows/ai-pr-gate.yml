@@ -3,6 +3,12 @@ name: AI PR Gate
 on:
   pull_request_target:
     types: [opened, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Pull request number"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -11,7 +17,6 @@ permissions:
 jobs:
   ai-pr-gate:
     runs-on: ubuntu-latest
-    if: ${{ vars.AI_PR_GATE_ENABLED != 'false' }}
     steps:
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -34,7 +39,7 @@ jobs:
           python -m code_reviewer analyze \
             --owner "${{ github.repository_owner }}" \
             --repo "${{ github.event.repository.name }}" \
-            --pr "${{ github.event.pull_request.number }}" \
+            --pr "${{ github.event.pull_request.number || inputs.pr_number }}" \
             --ai \
             --ai-provider groq \
             --gate \
