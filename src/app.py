@@ -11,9 +11,16 @@ from fastapi import FastAPI, HTTPException
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
 PORT = int(os.getenv("PORT", "8000"))
+DB_POOL_SIZE = 20
+DB_MAX_OVERFLOW = 15
 
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(SERVICE_NAME)
+
+
+def build_db_connect_args(pool_pre_ping: bool = True, connect_timeout: int = 5) -> dict[str, object]:
+    """Return database client connection options with health pre-ping and connect timeout."""
+    return {"pool_pre_ping": pool_pre_ping, "connect_timeout": connect_timeout}
 
 app = FastAPI(title=SERVICE_NAME, version="1.0.0")
 
