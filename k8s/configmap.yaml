@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: change-impact-demo-config
+  name: change-impact-demo-config-v2
 data:
   SERVICE_NAME: "change-impact-demo"
   LOG_LEVEL: "INFO"
