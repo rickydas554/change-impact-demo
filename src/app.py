@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
 import logging
 import os
 
@@ -12,7 +13,14 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
 PORT = int(os.getenv("PORT", "8000"))
 
-logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.basicConfig(
+    level=LOG_LEVEL,
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler("/var/log/app/service.log"),
+    ],
+)
 logger = logging.getLogger(SERVICE_NAME)
 
 app = FastAPI(title=SERVICE_NAME, version="1.0.0")
@@ -48,6 +56,7 @@ def ping() -> dict[str, str]:
 
 
 @app.get("/api/v1/items/{item_id}")
+@lru_cache(maxsize=4096)
 def get_item(item_id: int) -> dict[str, object]:
     """Fetch an item by ID with basic error handling."""
     try:
