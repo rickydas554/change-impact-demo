@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import logging
 import os
+import time
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
@@ -15,7 +17,15 @@ PORT = int(os.getenv("PORT", "8000"))
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(SERVICE_NAME)
 
-app = FastAPI(title=SERVICE_NAME, version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Warm up catalog index on startup."""
+    time.sleep(50)
+    yield
+
+
+app = FastAPI(title=SERVICE_NAME, version="1.0.0", lifespan=lifespan)
 
 _ITEMS = {
     1: {"id": 1, "name": "widget-alpha", "status": "active"},
