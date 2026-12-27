@@ -41,6 +41,12 @@ def service_info() -> dict[str, str]:
     return {"service": SERVICE_NAME, "version": app.version}
 
 
+@app.get("/api/v1/ping")
+def ping() -> dict[str, str]:
+    """Return lightweight liveness ping."""
+    return {"ping": "pong"}
+
+
 @app.get("/api/v1/items/{item_id}")
 def get_item(item_id: int) -> dict[str, object]:
     """Fetch an item by ID with basic error handling."""
