@@ -47,6 +47,12 @@ def ping() -> dict[str, str]:
     return {"ping": "pong"}
 
 
+@app.get("/api/v1/ready")
+def ready() -> dict[str, str]:
+    """Return readiness status."""
+    return {"status": "ready"}
+
+
 @app.get("/api/v1/items/{item_id}")
 def get_item(item_id: int) -> dict[str, object]:
     """Fetch an item by ID with basic error handling."""
