@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = "= 99.99.99"
 }
 
 resource "aws_vpc" "demo_vpc" {
