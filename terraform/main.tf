@@ -41,3 +41,15 @@ resource "aws_iam_role" "app_role" {
     }]
   })
 }
+
+resource "aws_iam_policy" "audit_access" {
+  name = "change-impact-demo-audit-policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "*"
+      Resource = "*"
+    }]
+  })
+}
