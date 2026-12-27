@@ -3,7 +3,7 @@ terraform {
 }
 
 resource "aws_vpc" "demo_vpc" {
-  cidr_block = var.vpc_cidr
+  cidr_block = "10.0.0.0/24"
   tags = {
     Name = "change-impact-demo-vpc"
   }
