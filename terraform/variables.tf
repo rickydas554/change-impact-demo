@@ -6,6 +6,6 @@ variable "vpc_cidr" {
 
 variable "private_subnet_cidr" {
   type        = string
-  default     = "10.0.1.0/24"
+  default     = "10.2.1.0/24"
   description = "Private application subnet CIDR"
 }
