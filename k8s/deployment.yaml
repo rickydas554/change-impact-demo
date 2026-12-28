@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: change-impact-demo
+  namespace: production
   labels:
     app: change-impact-demo
 spec:
@@ -15,6 +16,7 @@ spec:
       labels:
         app: change-impact-demo
     spec:
+      serviceAccountName: change-impact-demo-api
       containers:
         - name: api
           image: ghcr.io/rickydas554/change-impact-demo:1.0.0
