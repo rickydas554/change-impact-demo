@@ -9,3 +9,8 @@ variable "private_subnet_cidr" {
   default     = "10.0.1.0/24"
   description = "Private application subnet CIDR"
 }
+
+variable "db_password" {
+  type      = string
+  sensitive = true
+}

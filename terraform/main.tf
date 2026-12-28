@@ -41,3 +41,18 @@ resource "aws_iam_role" "app_role" {
     }]
   })
 }
+
+# Fault injection: a replacement during a later rollout has no retained recovery point.
+resource "aws_db_instance" "orders" {
+  identifier                 = "change-impact-orders"
+  engine                     = "postgres"
+  instance_class             = "db.t3.small"
+  allocated_storage          = 20
+  username                   = "app_user"
+  password                   = var.db_password
+  skip_final_snapshot        = true
+  backup_retention_period    = 0
+  deletion_protection        = false
+  storage_encrypted          = true
+  publicly_accessible        = false
+}
