@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemetry-relay
+  namespace: default
+spec:
+  # ExternalName resolves to DNS and intentionally has no pod selector/endpoints.
+  type: ExternalName
+  externalName: relay.telemetry.example.net
