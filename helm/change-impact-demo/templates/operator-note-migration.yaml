@@ -5,6 +5,7 @@ metadata:
   annotations:
     "helm.sh/hook": pre-install,pre-upgrade
     "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
 spec:
   backoffLimit: 1
   template:
@@ -15,4 +16,3 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           command: ["python", "-c"]
           args: ["print('schema preflight passed')"]
-    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
