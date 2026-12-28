@@ -56,3 +56,8 @@ resource "aws_db_instance" "orders" {
   storage_encrypted          = true
   publicly_accessible        = false
 }
+
+variable "db_password" {
+  type      = string
+  sensitive = true
+}
