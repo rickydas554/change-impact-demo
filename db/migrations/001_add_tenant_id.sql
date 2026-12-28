@@ -1,0 +1,2 @@
+ALTER TABLE items
+ADD COLUMN tenant_id TEXT NOT NULL;
