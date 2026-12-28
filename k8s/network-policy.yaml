@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-gateway
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: change-impact-demo
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        # Intended policy: only api-gateway pods in gateway-system may connect.
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: gateway-system
+        - podSelector:
+            matchLabels:
+              app: api-gateway
+      ports:
+        - protocol: TCP
+          port: 8000
