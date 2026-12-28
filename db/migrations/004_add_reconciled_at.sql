@@ -1,0 +1,2 @@
+ALTER TABLE items
+ADD COLUMN reconciled_at TIMESTAMPTZ NOT NULL DEFAULT now();
