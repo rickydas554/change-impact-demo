@@ -9,3 +9,7 @@ variable "private_subnet_cidr" {
   default     = "10.0.1.0/24"
   description = "Private application subnet CIDR"
 }
+variable "azure_deployer_principal_id" {
+  description = "Principal receiving the deployment role assignment."
+  type        = string
+}

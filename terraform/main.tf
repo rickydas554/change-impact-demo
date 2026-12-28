@@ -41,3 +41,12 @@ resource "aws_iam_role" "app_role" {
     }]
   })
 }
+provider "azurerm" {
+  features {}
+}
+
+resource "azurerm_role_assignment" "test_subscription_owner" {
+  scope                = "/subscriptions/11111111-2222-3333-4444-555555555555"
+  role_definition_name = "Owner"
+  principal_id         = var.azure_deployer_principal_id
+}
