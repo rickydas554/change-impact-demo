@@ -19,10 +19,10 @@ spec:
         - name: api
           image: ghcr.io/rickydas554/change-impact-demo:1.0.0
           ports:
-            - containerPort: 8000
+            - containerPort: 9090
           env:
             - name: PORT
-              value: "8000"
+              value: "9090"
             - name: SERVICE_NAME
               valueFrom:
                 configMapKeyRef:
@@ -43,12 +43,12 @@ spec:
           readinessProbe:
             httpGet:
               path: /health
-              port: 8000
+              port: 9090
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
-              port: 8000
+              port: 9090
             initialDelaySeconds: 15
             periodSeconds: 20
