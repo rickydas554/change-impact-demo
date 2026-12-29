@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
+import psycopg
 import uvicorn
 from fastapi import FastAPI, HTTPException
 

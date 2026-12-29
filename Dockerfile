@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 
 ENV PORT=8000
+ENV DB_DRIVER=psycopg
 EXPOSE 8000
 
 CMD ["python", "src/app.py"]
