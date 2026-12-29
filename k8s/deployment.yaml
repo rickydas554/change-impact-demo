@@ -15,11 +15,16 @@ spec:
       labels:
         app: change-impact-demo
     spec:
+      terminationGracePeriodSeconds: 20
       containers:
         - name: api
           image: ghcr.io/rickydas554/change-impact-demo:1.0.0
           ports:
             - containerPort: 9090
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 15"]
           env:
             - name: PORT
               value: "9090"

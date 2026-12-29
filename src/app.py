@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
+import time
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
@@ -65,8 +68,19 @@ def get_item(item_id: int) -> dict[str, object]:
     except HTTPException:
         raise
     except Exception as exc:
-        logger.exception("Unexpected error whilasdsfsddse fetching item_id=%s", item_id)
+        logger.exception("Unexpected error while fetching item_id=%s", item_id)
         raise HTTPException(status_code=500, detail="Internal server error") from exc
+
+
+@app.get("/api/v1/export")
+async def export_catalog() -> StreamingResponse:
+    """Stream a long-running export that may overlap a deployment shutdown."""
+    async def chunks():
+        for sequence in range(45):
+            yield f'{"sequence": {sequence}, "service": "{SERVICE_NAME}"}\n'
+            await asyncio.sleep(1)
+
+    return StreamingResponse(chunks(), media_type="application/x-ndjson")
 
 
 if __name__ == "__main__":

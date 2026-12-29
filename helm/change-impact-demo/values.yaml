@@ -27,3 +27,6 @@ ingress:
   enabled: true
   host: demo.example.internal
   path: /api/v1
+
+terminationGracePeriodSeconds: 20
+preStopDelaySeconds: 15
