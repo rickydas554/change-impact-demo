@@ -9,4 +9,6 @@ COPY src/ ./src/
 ENV PORT=9090
 EXPOSE 9090
 
+USER 10001:10001
+
 CMD ["python", "src/app.py"]
