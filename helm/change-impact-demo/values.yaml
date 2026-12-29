@@ -8,10 +8,10 @@ image:
 service:
   type: ClusterIP
   port: 80
-  targetPort: 8000
+  targetPort: 9090
 
 env:
-  PORT: "8000"
+  PORT: "9090"
   SERVICE_NAME: "change-impact-demo"
   LOG_LEVEL: "INFO"
 

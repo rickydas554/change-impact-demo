@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ ./src/
 
-ENV PORT=8000
-EXPOSE 8000
+ENV PORT=9090
+EXPOSE 9090
 
 CMD ["python", "src/app.py"]
