@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 
 ENV PORT=9090
+ENV PYTHONDONTWRITEBYTECODE=1
 EXPOSE 9090
 
 USER 10001:10001
