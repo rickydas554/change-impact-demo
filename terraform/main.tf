@@ -41,3 +41,32 @@ resource "aws_iam_role" "app_role" {
     }]
   })
 }
+
+resource "aws_iam_role" "catalog_api" {
+  name = "change-impact-demo-catalog"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Action = "sts:AssumeRoleWithWebIdentity"
+      Principal = { Federated = var.eks_oidc_provider_arn }
+      Condition = { StringEquals = {
+        "${replace(var.eks_oidc_issuer, "https://", "")}:aud" = "sts.amazonaws.com"
+        "${replace(var.eks_oidc_issuer, "https://", "")}:sub" = "system:serviceaccount:production:catalog-api"
+      } }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy" "catalog_read" {
+  name = "catalog-read"
+  role = aws_iam_role.catalog_api.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["dynamodb:Scan"]
+      Resource = "arn:aws:dynamodb:${var.aws_region}:${var.aws_account_id}:table/catalog-items-prod"
+    }]
+  })
+}

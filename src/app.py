@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
+import boto3
 import uvicorn
 from fastapi import FastAPI, HTTPException
 
@@ -67,6 +68,14 @@ def get_item(item_id: int) -> dict[str, object]:
     except Exception as exc:
         logger.exception("Unexpected error whilasdsfsddse fetching item_id=%s", item_id)
         raise HTTPException(status_code=500, detail="Internal server error") from exc
+
+
+@app.get("/api/v1/catalog/summary")
+def catalog_summary() -> dict[str, int]:
+    """Return a summary from the external DynamoDB catalog table."""
+    table_name = os.environ["CATALOG_TABLE"]
+    result = boto3.resource("dynamodb").Table(table_name).scan(Limit=100)
+    return {"count": len(result.get("Items", []))}
 
 
 if __name__ == "__main__":

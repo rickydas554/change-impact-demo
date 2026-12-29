@@ -15,6 +15,7 @@ spec:
       labels:
         app: change-impact-demo
     spec:
+      serviceAccountName: catalog-api
       containers:
         - name: api
           image: ghcr.io/rickydas554/change-impact-demo:1.0.0
