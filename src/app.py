@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
-PORT = int(os.getenv("PORT", "8000"))
+PORT = int(os.getenv("PORT", "9090"))
 
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(SERVICE_NAME)
