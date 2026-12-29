@@ -33,6 +33,13 @@ spec:
                 configMapKeyRef:
                   name: change-impact-demo-config
                   key: LOG_LEVEL
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: catalog-mongo-credentials
+                  key: uri
+            - name: MONGO_DATABASE
+              value: "catalog"
           resources:
             requests:
               cpu: 100m

@@ -14,6 +14,10 @@ env:
   PORT: "9090"
   SERVICE_NAME: "change-impact-demo"
   LOG_LEVEL: "INFO"
+  MONGO_DATABASE: "catalog"
+
+mongo:
+  secretName: catalog-mongo-credentials
 
 resources:
   requests:

@@ -25,6 +25,11 @@ spec:
             - name: {{ $key }}
               value: {{ $val | quote }}
             {{- end }}
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.mongo.secretName }}
+                  key: uri
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           readinessProbe:

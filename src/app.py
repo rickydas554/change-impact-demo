@@ -5,12 +5,14 @@ from __future__ import annotations
 import logging
 import os
 
+from pymongo import MongoClient
 import uvicorn
 from fastapi import FastAPI, HTTPException
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 SERVICE_NAME = os.getenv("SERVICE_NAME", "change-impact-demo")
 PORT = int(os.getenv("PORT", "9090"))
+MONGO_DATABASE = os.getenv("MONGO_DATABASE", "catalog")
 
 logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(SERVICE_NAME)
@@ -45,6 +47,17 @@ def service_info() -> dict[str, str]:
 def ping() -> dict[str, str]:
     """Return lightweight liveness ping."""
     return {"ping": "pong"}
+
+
+@app.get("/api/v2/catalog")
+def list_catalog_items() -> list[dict[str, object]]:
+    """Read the bounded catalog from MongoDB for the cross-service catalog rollout."""
+    client = MongoClient(os.environ["MONGO_URI"], serverSelectionTimeoutMS=2500)
+    try:
+        cursor = client[MONGO_DATABASE]["items"].find({}, {"_id": 0}).limit(500)
+        return list(cursor)
+    finally:
+        client.close()
 
 
 @app.get("/api/v1/ready")
