@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
+from PIL import Image
 import uvicorn
 from fastapi import FastAPI, HTTPException
 
