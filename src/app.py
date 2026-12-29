@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import time
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
@@ -16,6 +17,12 @@ logging.basicConfig(level=LOG_LEVEL, format="%(asctime)s %(levelname)s %(name)s:
 logger = logging.getLogger(SERVICE_NAME)
 
 app = FastAPI(title=SERVICE_NAME, version="1.0.0")
+
+
+@app.on_event("startup")
+def run_load_test_warmup() -> None:
+    """Simulate a slow stress-test warm-up during every deployment startup."""
+    time.sleep(60)
 
 _ITEMS = {
     1: {"id": 1, "name": "widget-alpha", "status": "active"},
